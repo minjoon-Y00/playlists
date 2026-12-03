@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A curated library of classical music playlists, organized by composer and theme.">
+    <title>Mai Paura · Classical Playlists</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Mai Paura playlists home">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>Mai Paura</span>
+      </a>
+      <span class="header-label">Classical playlist library</span>
+    </header>
+
+    <main class="playlist-page">
+      <section class="playlist-hero">
+        <div class="hero-copy">
+          <p class="eyebrow">THE LISTENING ROOM</p>
+          <h1>Classical playlists,<br>thoughtfully arranged.</h1>
+          <p class="hero-description">
+            Explore complete composer collections in historical order, then wander
+            through playlists grouped by form, instrument, and mood.
+          </p>
+        </div>
+
+        <dl class="hero-stats" aria-label="Playlist collection summary">
+          <div><dt>Playlists</dt><dd id="playlist-count">—</dd></div>
+          <div><dt>Composers</dt><dd id="composer-count">—</dd></div>
+          <div><dt>Themes</dt><dd id="theme-count">—</dd></div>
+        </dl>
+      </section>
+
+      <section class="playlist-controls" aria-label="Playlist filters">
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+          <span class="sr-only">Search playlists</span>
+          <input id="playlist-search" type="search" placeholder="Search composers or collections" autocomplete="off">
+        </label>
+
+        <div class="filter-tabs" role="group" aria-label="Playlist type">
+          <button type="button" class="active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="composers" aria-pressed="false">Composers</button>
+          <button type="button" data-filter="themes" aria-pressed="false">Themes</button>
+        </div>
+      </section>
+
+      <div id="load-error" class="message-panel" hidden>
+        <strong>Could not load the playlist file.</strong>
+        <span>Serve this folder through a local or web server, then refresh the page.</span>
+      </div>
+
+      <section id="composer-section" class="collection-section" aria-labelledby="composer-heading">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">BY COMPOSER</span>
+            <h2 id="composer-heading">A musical timeline</h2>
+          </div>
+          <p>Ordered by year of birth</p>
+        </div>
+        <div id="composer-grid" class="composer-grid" aria-live="polite"></div>
+        <div id="composer-empty" class="empty-state" hidden>No composer playlists match your search.</div>
+      </section>
+
+      <section id="theme-section" class="collection-section theme-section" aria-labelledby="theme-heading">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">CURATED THEMES</span>
+            <h2 id="theme-heading">Explore another way</h2>
+          </div>
+          <p>Forms, instruments, seasons, and moods</p>
+        </div>
+        <div id="theme-grid" class="theme-grid" aria-live="polite"></div>
+        <div id="theme-empty" class="empty-state" hidden>No themed playlists match your search.</div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Mai Paura</span>
+      <span>Listen deeply.</span>
+    </footer>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
